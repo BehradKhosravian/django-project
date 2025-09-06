@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section center-align">
+    <h1>به پرتال هوشمند مشاغل خوش آمدید</h1>
+    <p class="flow-text">بهترین فرصت‌های شغلی را پیدا کنید یا بهترین متخصصان را استخدام کنید.</p>
+
+    {% if user.is_authenticated %}
+        <p>سلام، <strong>{{ user.username }}</strong>!</p>
+
+        {% if user.role == 'JOB_SEEKER' %}
+            <a href="#" class="btn-large waves-effect waves-light teal">مشاهده داشبورد کارجو</a>
+        {% elif user.role == 'EMPLOYER' %}
+             <a href="#" class="btn-large waves-effect waves-light teal">مشاهده داشبورد کارفرما</a>
+        {% endif %}
+
+    {% else %}
+        <div class="row" style="margin-top: 2rem;">
+            <div class="col s12 m6">
+                <a href="{% url 'jobseeker_signup' %}" class="btn-large waves-effect waves-light blue">من کارجو هستم</a>
+            </div>
+            <div class="col s12 m6">
+                <a href="{% url 'employer_signup' %}" class="btn-large waves-effect waves-light orange">من کارفرما هستم</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

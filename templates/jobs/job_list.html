@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section">
+    <h3 class="center-align">لیست مشاغل فعال</h3>
+    <div class="row">
+        {% for job in jobs %}
+            <div class="col s12 m6 l4">
+                <div class="card hoverable">
+                    <div class="card-content">
+                        <span class="card-title">{{ job.title }}</span>
+                        <p><strong>شرکت:</strong> {{ job.employer.username }}</p>
+                        <p><strong>مکان:</strong> {{ job.location }}</p>
+                        <p><strong>نوع همکاری:</strong> {{ job.get_job_type_display }}</p>
+                    </div>
+                    <div class="card-action">
+                        <a href="{% url 'job_detail' job.pk %}" class="btn-small waves-effect waves-light teal">مشاهده جزئیات</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col s12">
+                <p class="center-align flow-text">در حال حاضر هیچ شغل فعالی وجود ندارد.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

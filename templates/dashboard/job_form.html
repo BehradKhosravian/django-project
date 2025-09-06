@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col s12 m8 offset-m2">
+        <div class="card">
+            <div class="card-content">
+                <span class="card-title">
+                    {% if object %}
+                        ویرایش آگهی: {{ object.title }}
+                    {% else %}
+                        ثبت آگهی جدید
+                    {% endif %}
+                </span>
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="card-panel red lighten-4 red-text text-darken-4">
+                            <strong>لطفاً خطاهای زیر را اصلاح کنید:</strong>
+                            <ul>
+                                {% for field, errors in form.errors.items %}
+                                    <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn waves-effect waves-light teal">ذخیره</button>
+                    <a href="{% url 'employer_dashboard' %}" class="btn-flat waves-effect">انصراف</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

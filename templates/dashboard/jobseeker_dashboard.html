@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="section">
+    <h3 class="center-align">داشبورد درخواست‌های من</h3>
+    <ul class="collection with-header">
+        <li class="collection-header">
+            <h4>شغل‌هایی که برایشان درخواست داده‌اید</h4>
+        </li>
+        {% for app in applications %}
+        <li class="collection-item">
+            <div>
+                <strong>{{ app.job.title }}</strong> در شرکت {{ app.job.employer.username }}
+                <span class="secondary-content">تاریخ درخواست: {{ app.applied_at|date:"Y/m/d" }}</span>
+            </div>
+        </li>
+        {% empty %}
+        <li class="collection-item">
+            <p>شما هنوز برای شغلی درخواست نداده‌اید.</p>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

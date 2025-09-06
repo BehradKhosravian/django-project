@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section">
+    <h3 class="center-align">داشبورد مدیریت مشاغل</h3>
+    <div class="center-align" style="margin-bottom: 2rem;">
+        <a href="{% url 'create_job' %}" class="btn waves-effect waves-light green">
+            <i class="material-icons right">add</i>ثبت آگهی جدید
+        </a>
+    </div>
+
+    <ul class="collection with-header">
+        <li class="collection-header">
+            <h4>آگهی‌های شما</h4>
+        </li>
+        {% for job in jobs %}
+        <li class="collection-item">
+            <div>
+                <strong>{{ job.title }}</strong>
+                <span
+                    class="chip {% if job.is_active %}green white-text{% else %}yellow darken-2 white-text{% endif %}">
+                    {% if job.is_active %}تایید شده{% else %}در انتظار تایید{% endif %}
+                </span>
+                <div class="secondary-content">
+                    <a href="{% url 'update_job' job.pk %}"
+                        class="btn-floating btn-small waves-effect waves-light orange"><i
+                            class="material-icons">edit</i></a>
+                    <a href="{% url 'delete_job' job.pk %}"
+                        class="btn-floating btn-small waves-effect waves-light red"><i
+                            class="material-icons">delete</i></a>
+                </div>
+            </div>
+        </li>
+        {% empty %}
+        <li class="collection-item">
+            <p>شما هنوز هیچ آگهی شغلی ثبت نکرده‌اید.</p>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
